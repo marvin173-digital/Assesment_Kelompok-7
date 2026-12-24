@@ -91,6 +91,7 @@ bash scripts/integration-test.sh http://localhost:3000 local-dev-only
 docker rm -f blog-api
 ```
 
+
 ## Troubleshooting
 
 | Symptom | Fix |
