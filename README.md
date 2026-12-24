@@ -103,3 +103,10 @@ docker rm -f blog-api
 | Fork PR shows "workflow awaiting approval" | Expected. Press **Approve and run workflows** |
 | `npm ci` complains that the lock file is out of sync | Run `npm install` locally and commit `package-lock.json` |
 | `WARN ... not listed in eol-data.txt` | A newer OS or Node.js version: add its date from https://endoflife.date |
+
+## Secrets Handling
+
+- The application reads `ADMIN_TOKEN` from an environment variable. In production, the value is supplied through a GitHub Secret named `ADMIN_TOKEN`.
+- Because this repository is public, any previously hardcoded token must be treated as exposed and rotated. Removing the old value from the current files does not remove it from Git history.
+- Workflows triggered by pull requests from forks do not receive repository secrets. This prevents untrusted fork code from directly accessing `ADMIN_TOKEN`.
+- The team must verify that the production secret contains the newly generated token and that the old token is no longer in use.
