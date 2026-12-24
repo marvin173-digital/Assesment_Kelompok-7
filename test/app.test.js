@@ -33,7 +33,7 @@ test('GET /health answers ok', async () => {
   assert.deepEqual(await res.json(), { status: 'ok' });
 });
 
-test('POST /posts without a token is rejected', async () => {
+test('POST /posts without a token is rejected', async () => { 
   const res = await createPost({ title: 'No token' });
   assert.equal(res.status, 401);
 });
@@ -61,4 +61,18 @@ test('POST /posts without a title is rejected', async () => {
 
 test('the app refuses to start without a token', () => {
   assert.throws(() => createApp({ adminToken: '' }), /ADMIN_TOKEN/);
+});
+
+test('POST /posts with invalid JSON is rejected', async () => {
+  const res = await fetch(`${baseUrl}/posts`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
+    body: '{"title":',
+  });
+  assert.equal(res.status, 400);
+});
+
+test('POST /posts with a body over 100 KB is rejected', async () => {
+  const res = await createPost({ title: 'a'.repeat(101 * 1024) }, `Bearer ${TOKEN}`);
+  assert.equal(res.status, 400);
 });
